@@ -21,6 +21,13 @@ namespace pybit {
         AllWheel = 3
     }
 
+    export enum WheelMode {
+        //%block="brake"
+        Brake = 1,
+        //%block="coast"
+        Coast = 0
+    }
+
     export enum PybitDir {
         //% block="forward"
         FW = 1,
@@ -305,6 +312,32 @@ namespace pybit {
             i2cBuffer[0] = 0x06;
             i2cBuffer[1] = rightWheelSpeed;
             pins.i2cWriteBuffer(i2cAddr, i2cBuffer)
+        }
+    }
+
+
+    /** 
+     * Wheels brake.
+     * @param wheel - The wheel of pybit.
+     * @param mode - Brake or Coast.
+     */
+    //% group="Wheels"
+    //% weight=369
+    //%block="set %wheel to %mode"
+    export function wheelBrake(wheel: PybitWheels, mode: WheelMode): void {
+        let i2cBuffer = pins.createBuffer(2)
+
+        if (wheel == PybitWheels.LeftWheel || wheel == PybitWheels.AllWheel) {
+            leftWheelSpeed = 0;
+            i2cBuffer[0] = 0x11;
+            i2cBuffer[1] = mode;
+            pins.i2cWriteBuffer(i2cAddr, i2cBuffer);
+        }
+        if (wheel == PybitWheels.LeftWheel || wheel == PybitWheels.AllWheel) {
+            rightWheelSpeed = 0;
+            i2cBuffer[0] = 0x12;
+            i2cBuffer[1] = mode;
+            pins.i2cWriteBuffer(i2cAddr, i2cBuffer);
         }
     }
 
@@ -773,6 +806,23 @@ namespace pybit {
             batLevel = 100;
         
         return batLevel; 
+    }
+
+
+    /**
+     * Read the battery voltage value.
+     * Return 0--25.5
+     */
+    //% group="Battery"
+    //% weight=99
+    //% block="battery voltage"
+    export function batteryVoltage(): number {
+        let i2cBuffer = pins.createBuffer(1);
+        i2cBuffer[0] = 0x13;
+        pins.i2cWriteBuffer(i2cAddr, i2cBuffer);
+
+        let batVolt = pins.i2cReadNumber(i2cAddr, NumberFormat.UInt8LE, false);
+        return batVolt / 10;
     }
 
 
