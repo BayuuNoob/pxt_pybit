@@ -57,6 +57,18 @@ pybit.carStop()
 ```
 
 ```JavaScript
+//Brake for 1 second and release the brake for 1 second.
+pybit.wheelsAdjustment(0, 0)
+pybit.wheelBrake(pybit.PybitWheels.AllWheel, pybit.WheelMode.Coast)
+basic.forever(function () {
+    pybit.wheelBrake(pybit.PybitWheels.AllWheel, pybit.WheelMode.Coast)
+    basic.pause(1000)
+    pybit.wheelBrake(pybit.PybitWheels.AllWheel, pybit.WheelMode.Brake)
+    basic.pause(1000)
+})
+```
+
+```JavaScript
 //Set Pybit two headlights on red.
 pybit.rgbLight(pybit.RGBLight.RGBA, 0xff0000)  
 ```
@@ -126,6 +138,14 @@ basic.showNumber(pybit.batteryLevel(pybit.BatteryType.AA))
 basic.forever(function () {
     basic.pause(1000)
     basic.showNumber(pybit.batteryLevel(pybit.BatteryType.AA))
+})
+```
+
+```JavaScript
+//Read the battery voltage.
+basic.forever(function () {
+    basic.showNumber(pybit.batteryVoltage())
+    basic.pause(1000)
 })
 ```
 
