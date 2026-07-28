@@ -9,7 +9,7 @@ namespace pybit {
         //%block="forward"
         FW = 1,
         //%block="backward"
-        BW = 2,
+        BW = 2
     }
 
     export enum PybitWheels {
@@ -39,7 +39,7 @@ namespace pybit {
         //%block="left"
         Left = 0,
         //%block="right"
-        Right = 1,
+        Right = 1
     }
 
     export enum ServoIndex {
@@ -160,8 +160,10 @@ namespace pybit {
     export enum BatteryType {
         //% block="3 AA batteries"
         AA = 1,
+        //% block="4 AA batteries"
+        AA4 = 2,
         //% block="1 lithium battery"
-        LithiumBattery
+        LithiumBattery = 3
     }
 
     export enum Textview {
@@ -786,7 +788,7 @@ namespace pybit {
 
     /**
      * Sets the battery type and returns the battery level.
-     * @param batType - Type of battery. eg: 3 AA battery, 1 lithium battery
+     * @param batType - Type of battery. eg: 3 AA battery, 4 AA battery, 1 lithium battery
      * Return 0 to 100
      */
     //% group="Battery"
@@ -799,6 +801,8 @@ namespace pybit {
             i2cBuffer[0] = 0x01;
         else if (batType == BatteryType.LithiumBattery)
             i2cBuffer[0] = 0x02;
+        else if (batType == BatteryType.AA4)
+            i2cBuffer[0] = 0x14;
         pins.i2cWriteBuffer(i2cAddr, i2cBuffer);
 
         let batLevel = pins.i2cReadNumber(i2cAddr, NumberFormat.UInt8LE, false);
@@ -811,7 +815,7 @@ namespace pybit {
 
     /**
      * Read the battery voltage value.
-     * Return 0--25.5
+     * Return 0--9000mV
      */
     //% group="Battery"
     //% weight=99
@@ -822,7 +826,7 @@ namespace pybit {
         pins.i2cWriteBuffer(i2cAddr, i2cBuffer);
 
         let batVolt = pins.i2cReadNumber(i2cAddr, NumberFormat.UInt8LE, false);
-        return batVolt / 10;
+        return batVolt * 50;
     }
 
 
