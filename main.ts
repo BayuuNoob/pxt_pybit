@@ -335,7 +335,7 @@ namespace pybit {
             i2cBuffer[1] = mode;
             pins.i2cWriteBuffer(i2cAddr, i2cBuffer);
         }
-        if (wheel == PybitWheels.LeftWheel || wheel == PybitWheels.AllWheel) {
+        if (wheel == PybitWheels.RightWheel || wheel == PybitWheels.AllWheel) {
             rightWheelSpeed = 0;
             i2cBuffer[0] = 0x12;
             i2cBuffer[1] = mode;
