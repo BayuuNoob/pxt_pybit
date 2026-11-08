@@ -160,8 +160,8 @@ namespace pybit {
     export enum BatteryType {
         //% block="3 AA batteries"
         AA = 1,
-        //% block="4 AA batteries"
-        AA4 = 2,
+        //% block="4 AAA batteries"
+        AAA4 = 2,
         //% block="1 lithium battery"
         LithiumBattery = 3
     }
@@ -801,7 +801,7 @@ namespace pybit {
             i2cBuffer[0] = 0x01;
         else if (batType == BatteryType.LithiumBattery)
             i2cBuffer[0] = 0x02;
-        else if (batType == BatteryType.AA4)
+        else if (batType == BatteryType.AAA4)
             i2cBuffer[0] = 0x14;
         pins.i2cWriteBuffer(i2cAddr, i2cBuffer);
 
