@@ -6,39 +6,39 @@
 //% weight=10 color=#00b0ff block="Pybit" blockId="Pybit" icon="\uf48b"
 namespace pybit {
     export enum WheelDir {
-        //%block="forward"
+        //%block="前進"
         FW = 1,
-        //%block="backward"
+        //%block="後退"
         BW = 2
     }
 
     export enum PybitWheels {
-        //%block="left wheel"
+        //%block="左ホイール"
         LeftWheel = 1,
-        //%block="right wheel"
+        //%block="右ホイール"
         RightWheel = 2,
-        //%block="all wheels"
+        //%block="左右のホイール"
         AllWheel = 3
     }
 
     export enum WheelMode {
-        //%block="brake"
+        //%block="ブレーキ"
         Brake = 1,
-        //%block="coast"
+        //%block="惰行（フリー）"
         Coast = 0
     }
 
     export enum PybitDir {
-        //% block="forward"
+        //% block="前進"
         FW = 1,
-        //% block="backward"
+        //% block="後退"
         BW = 2
     }
 
     export enum PybitTurn {
-        //%block="left"
+        //%block="左"
         Left = 0,
-        //%block="right"
+        //%block="右"
         Right = 1
     }
 
@@ -52,11 +52,11 @@ namespace pybit {
     }
 
     export enum RGBLight {
-        //%block="left headlight"
+        //%block="左のヘッドライト"
         RGBL = 2,
-        //%block="right headlight"
+        //%block="右のヘッドライト"
         RGBR = 1,
-        //%block="all headlights"
+        //%block="全部のヘッドライト"
         RGBA = 3
     }
 
@@ -88,11 +88,11 @@ namespace pybit {
         State1 = 1
     }
     export enum TrackbitChannel {
-        //% block="left"
+        //% block="左"
         Three = 3,
-        //% block="centre"
+        //% block="中央"
         Two = 2,
-        //% block="right"
+        //% block="右"
         One = 1
     }
 
@@ -106,9 +106,9 @@ namespace pybit {
     }
 
     export enum SonarUnit {
-        //% block="cm"
+        //% block="センチメートル"
         Centimeters,
-        //% block="inches"
+        //% block="インチ"
         Inches
     }
 
@@ -158,53 +158,53 @@ namespace pybit {
     }
 
     export enum BatteryType {
-        //% block="3 AA batteries"
+        //% block="単3電池 3本"
         AA = 1,
-        //% block="4 AAA batteries"
+        //% block="単4電池 4本"
         AAA4 = 2,
-        //% block="1 lithium battery"
+        //% block="リチウム電池 1本"
         LithiumBattery = 3
     }
 
     export enum Textview {
-        //%block="left"
+        //%block="左側"
         Left = 0,
-        //%block="right"
+        //%block="右側"
         Right = 1,
     }
 
     export enum AppButton {
-        //%block="F-pressed"
+        //%block="F 押した"
         F1 = 0,
-        //%block="F-release"
+        //%block="F 離した"
         F0 = 1,
-        //%block="OK-pressed"
+        //%block="OK 押した"
         OK1 = 2,
-        //%block="OK-release"
+        //%block="OK 離した"
         OK0 = 3,
-        //%block="B-pressed"
+        //%block="B 押した"
         B1 = 4,
-        //%block="B-release"
+        //%block="B 離した"
         B0 = 5,
-        //%block="L-pressed"
+        //%block="L 押した"
         L1 = 6,
-        //%block="L-release"
+        //%block="L 離した"
         L0 = 7,
-        //%block="R-pressed"
+        //%block="R 押した"
         R1 = 8,
-        //%block="R-release"
+        //%block="R 離した"
         R0 = 9,
-        //%block="1-pressed"
+        //%block="1 押した"
         ONE1 = 10,
-        //%block="1-release"
+        //%block="1 離した"
         ONE0 = 11,
-        //%block="2-pressed"
+        //%block="2 押した"
         TWO1 = 12,
-        //%block="2-release"
+        //%block="2 離した"
         TWO0 = 13,
-        //%block="3-pressed"
+        //%block="3 押した"
         THREE1 = 14,
-        //%block="3-release"
+        //%block="3 離した"
         THREE0 = 15
     }
     
@@ -229,8 +229,8 @@ namespace pybit {
     * @param direction - The wheel goes forward or backward.
     * @param speed - The speed at which the wheels turn. eg: 0 to 100
     */
-    //% group="Wheels"
-    //% block="set %wheel %direction speed %speed\\%"
+    //% group="ホイール"
+    //% block="%wheel を %direction に回す 速度 %speed\\%"
     //% speed.min=0 speed.max=100
     //% speed.defl=0
     //% weight=380
@@ -263,8 +263,8 @@ namespace pybit {
      * @param leftSpeed - Set the speed and direction of the left wheel. 
      * @param rightSpeed - Set the speed and direction of the right wheel. 
      */
-    //% group="Wheels"
-    //% block="set left wheel speed %leftSpeed\\% right wheel speed %rightSpeed\\%"
+    //% group="ホイール"
+    //% block="左ホイールの速度を %leftSpeed\\% 右ホイールの速度を %rightSpeed\\% にする"
     //% leftSpeed.min=-100 leftSpeed.max=100
     //% rightSpeed.min=-100 rightSpeed.max=100
     //% weight=379
@@ -297,9 +297,9 @@ namespace pybit {
      * Wheels stop.
      * @param wheel - The wheels of Pybit.
      */
-    //% group="Wheels"
+    //% group="ホイール"
     //% weight=370
-    //%block="set %wheel to stop"
+    //%block="%wheel を止める"
     export function wheelStop(wheel: PybitWheels): void {
         let i2cBuffer = pins.createBuffer(2)
 
@@ -323,9 +323,9 @@ namespace pybit {
      * @param wheel - The wheel of pybit.
      * @param mode - Brake or Coast.
      */
-    //% group="Wheels"
+    //% group="ホイール"
     //% weight=369
-    //%block="set %wheel to %mode"
+    //%block="%wheel を %mode にする"
     export function wheelBrake(wheel: PybitWheels, mode: WheelMode): void {
         let i2cBuffer = pins.createBuffer(2)
 
@@ -351,9 +351,9 @@ namespace pybit {
      * @param offset1 - Left Wheel offset. eg: -10 to 0
      * @param offset2 - Right Wheel offset. eg: -10 to 0
      */
-    //% group="Wheels"
+    //% group="ホイール"
     //% weight=360
-    //%block="wheels speed offset: left wheel %offset1 right wheel %offset2"
+    //%block="ホイール速度の補正: 左 %offset1 右 %offset2"
     //% offset1.min=-10 offset1.max=0
     //% offset2.min=-10 offset2.max=0
     //% offset1.defl=0 offset2.defl=0
@@ -379,9 +379,9 @@ namespace pybit {
      * @param direction - The direction of the Pybit runs.
      * @param speed - The speed at which Pybit runs.
      */
-    //% group="Car"
+    //% group="車"
     //% weight=340
-    //%block="car go %direction speed %speed\\%"
+    //%block="車を %direction へ 速度 %speed\\%"
     //% speed.min=0 speed.max=100
     export function carDirectionSpeed(direction: PybitDir, speed: number): void {
         leftWheelSpeed = speed;
@@ -403,9 +403,9 @@ namespace pybit {
      * @param percent - Control the Angle at which the Pybit turns.
      * @param speed - The speed at which Pybit runs.
      */
-    //% group="Car"
+    //% group="車"
     //% weight=320
-    //%block="car turn %direction turn rate %percent\\% speed %speed\\%"
+    //%block="車を %direction に曲げる 回転率 %percent\\% 速度 %speed\\%"
     //% percent.min=0 percent.max=100
     //% speed.min=0 speed.max=100
     export function carTurn(direction: PybitTurn, percent: number, speed: number): void {
@@ -431,9 +431,9 @@ namespace pybit {
      * @param direction - The direction of the Pybit runs.
      * @param speed - The speed at which Pybit runs.
      */
-    //% group="Car"
+    //% group="車"
     //% weight=320
-    //%block="car turn %direction at place speed %speed\\%"
+    //%block="その場で %direction に回る 速度 %speed\\%"
     //% speed.min=0 speed.max=100
     export function carTurnPlace(direction: PybitTurn, speed: number): void {
         leftWheelSpeed = speed;
@@ -452,9 +452,9 @@ namespace pybit {
     /** 
      * The car stopped
      */
-    //% group="Car"
+    //% group="車"
     //% weight=310
-    //%block="car stop"
+    //%block="車を止める"
     export function carStop(): void {
         wheelStop(PybitWheels.AllWheel);
     }
@@ -465,8 +465,8 @@ namespace pybit {
     * @param light - Choose which headlights to use.
     * @param color - Colors to light up.
     */
-    //% group="RGB LED headlights"
-    //% block="set %light color: $color"
+    //% group="RGB LEDヘッドライト"
+    //% block="%light の色を $color にする"
     //% color.shadow="colorNumberPicker"
     //% weight=300
     export function rgbLight(light: RGBLight, color: number) {
@@ -508,9 +508,9 @@ namespace pybit {
     * @param g - Green color value of RGB color. eg: 128
     * @param b - Blue color value of RGB color. eg: 255
     */
-    //% group="RGB LED headlights"
+    //% group="RGB LEDヘッドライト"
     //% inlineInputMode=inline
-    //% block="set %RGBLight color: red %r green %g blue %b"
+    //% block="%RGBLight の色を 赤 %r 緑 %g 青 %b にする"
     //% r.min=0 r.max=255
     //% g.min=0 g.max=255
     //% b.min=0 b.max=255
@@ -546,8 +546,8 @@ namespace pybit {
     /**
     * Turn off all the LED lights.
     */
-    //% group="RGB LED headlights"
-    //% block="turn off all RGB LED headlights"
+    //% group="RGB LEDヘッドライト"
+    //% block="全部のヘッドライトを消す"
     //% weight=280
     export function turnOffAllHeadlights(): void {
         let buf = pins.createBuffer(2);
@@ -577,9 +577,9 @@ namespace pybit {
     /**
     * Read 3 grayscale sensor values.
     */
-    //% group="Tracking sensor"
+    //% group="ラインセンサー"
     //% weight=270
-    //% block="read tracking sensor status"
+    //% block="3つのラインセンサーの状態値"
     export function trackbitStateValue() {
         //  left=P14      centre=P15    right=P16
         let channel1 = 0, channel2 = 0, channel3 = 0;
@@ -598,9 +598,9 @@ namespace pybit {
      * Determine the status of 3 tracking sensors.
      * @param state - The status of the 3 tracking sensors.
      */
-    //% group="Tracking sensor"
+    //% group="ラインセンサー"
     //% weight=260
-    //%block="tracking sensor state is %state"
+    //%block="ラインセンサーが %state を検知した"
     export function readGrayscaleSensorState(state: TrackbitStateType): boolean {
         return threeWayStateValue == state
     }
@@ -609,9 +609,9 @@ namespace pybit {
     /**
      * Returns the values of the 3 tracking sensors.
      */
-    //% group="Tracking sensor"
+    //% group="ラインセンサー"
     //% weight=250
-    //%block="tracking sensor value"
+    //%block="ラインセンサーの値"
     export function returnGrayscaleSensorValue(): number {
         return threeWayStateValue
     }
@@ -622,9 +622,9 @@ namespace pybit {
      * @param channel - Select which tracking sensor to use.
      * @param state - Select the state of the tracking sensor.
      */
-    //% group="Tracking sensor"
+    //% group="ラインセンサー"
     //% weight=240
-    //% block="%channel tracking sensor state is %state"
+    //% block="%channel のラインセンサーが %state を検知した"
     export function trackbitChannelState(channel: TrackbitChannel, state: TrackbitType): boolean {
         if (state == TrackbitType.State1)
             if (threeWayStateValue & (1 << (channel - 1))) {
@@ -650,8 +650,8 @@ namespace pybit {
       * @param unit - The unit of the return value.
       * @param maxCmDistance - Maximum measurement distance, in centimeters.
       */
-    //% group="Sonar sensor"
-    //% block="sonar distance %unit"
+    //% group="超音波センサー"
+    //% block="超音波で距離を読む %unit"
     //% weight=220
     export function sonar(unit: SonarUnit, maxCmDistance = 500): number {
         // send pulse
@@ -684,9 +684,9 @@ namespace pybit {
     /**
       * Run code when a button is pressed on the IR remote.
       */
-    //% group="Infrared sensor"
+    //% group="赤外線センサー"
     //% weight=160
-    //% block="on IR receiving"
+    //% block="赤外線信号を受け取ったとき"
     export function irCallBack(handler: () => void) {  
         //handler is the functional argument to the irCallback function and is the block
         //to be executed inside the irCallback function generation block.
@@ -708,11 +708,11 @@ namespace pybit {
      * Determine which infrared key is pressed.
      * @param irButton - Select the value of the infrared key that you want to be pressed.
      */
-    //% group="Infrared sensor"
+    //% group="赤外線センサー"
     //% irButton.fieldEditor="gridpicker"
     //% irButton.fieldOptions.columns=3
     //% irButton.fieldOptions.tooltips="false"
-    //% block="IR button %irButton is pressed"
+    //% block="赤外線ボタン %irButton が押された"
     //% weight=151
     export function irButton(irButton: IRButtons): boolean {
         return (irVal & 0x00ff) == irButton as number
@@ -725,8 +725,8 @@ namespace pybit {
      * when the infrared key value is not equal to 0 by logical judgment.
      * Return the key value of the infrared remote control, only the instruction code.
      */
-    //% group="Infrared sensor"
-    //% block="IR value"
+    //% group="赤外線センサー"
+    //% block="赤外線ボタンの値"
     //% weight=150
     export function irValue(): number {
         return irVal & 0x00ff;
@@ -740,9 +740,9 @@ namespace pybit {
      * @param servoType - Servo type, eg: 90, 180, 270
      * @param angle - The Angle of rotation of the servo.
      */
-    //% group="Expansion port"
+    //% group="拡張ポート"
     //% weight=120
-    //% block="set %index %servoType servo angle to %angle°"
+    //% block="%index の %servoType サーボの角度を %angle ° にする"
     //% index.defl=pybit.ServoIndex.S1 servoType.defl=pybit.ServoType.Servo90
     export function extendServoControl(index: ServoIndex, servoType: ServoType, angle: number): void {
         let angleMap: number
@@ -775,9 +775,9 @@ namespace pybit {
      * @param index - Servo interface on Pybit, eg: S1, S2, S2
      * @param speed - The speed at which the servo rotates.
      */
-    //% group="Expansion port"
+    //% group="拡張ポート"
     //% weight=110
-    //% block="set %index 360° servo speed to %speed\\%"
+    //% block="%index の360°サーボの速度を %speed\\% にする"
     //% speed.min=-100 speed.max=100
     //% index.defl=pybit.ServoIndex.S1
     export function continuousServoControl(index: ServoIndex, speed: number): void {
@@ -791,9 +791,9 @@ namespace pybit {
      * @param batType - Type of battery. eg: 3 AA battery, 4 AA battery, 1 lithium battery
      * Return 0 to 100
      */
-    //% group="Battery"
+    //% group="電池"
     //% weight=100
-    //% block="battery level: %batType"
+    //% block="%batType の電池残量"
     //% batType.defl=pybit.BatteryType.AA
     export function batteryLevel(batType: BatteryType) : number {
         let i2cBuffer = pins.createBuffer(1);
@@ -817,9 +817,9 @@ namespace pybit {
      * Read the battery voltage value.
      * Return 0--9000mV
      */
-    //% group="Battery"
+    //% group="電池"
     //% weight=99
-    //% block="battery voltage"
+    //% block="電池の電圧"
     export function batteryVoltage(): number {
         let i2cBuffer = pins.createBuffer(1);
         i2cBuffer[0] = 0x13;
@@ -835,9 +835,9 @@ namespace pybit {
      * @param side - Text display box. eg: left, right
      * @param str - The string to display.
      */
-    //% group="APP command"
+    //% group="アプリ指令"
     //% weight=91
-    //% block="%side textview display %str"
+    //% block="%side の文字表示に %str を出す"
     //% side.defl=pybit.Textview.Left
     export function display(side: Textview, str: string): string {
         let strCmd;
@@ -874,9 +874,9 @@ namespace pybit {
      * @param myButton - Bluetooth serial port reads APP string instructions.
      * @param button - State of the button on the APP.
      */
-    //% group="APP command"
+    //% group="アプリ指令"
     //% weight=90
-    //% block="%myButton equal %button"
+    //% block="%myButton が %button と等しい"
     export function appButton(myButton: string, button: AppButton): boolean {
         myButton = myButton + "#";
         if (myButton == cmdArray[button]) {
@@ -890,9 +890,9 @@ namespace pybit {
      * Read the firmware version of the chip on the Pybit.
      * Returns a string. eg："Vx"
      */
-    //% group="Others"
+    //% group="その他"
     //% weight=1
-    //% block="version number"
+    //% block="バージョン番号"
     export function readVersions(): string {
         let PybitVersions: number = 0;
 
