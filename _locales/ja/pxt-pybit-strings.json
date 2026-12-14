@@ -1,0 +1,156 @@
+pybit.PybitWheels.LeftWheel|block:
+"左ホイール"
+pybit.PybitWheels.RightWheel|block:
+"右ホイール"
+pybit.PybitWheels.AllWheel|block:
+"左右のホイール"
+pybit.WheelMode.Brake|block:
+"ブレーキ"
+pybit.WheelMode.Coast|block:
+"惰行（フリー）"
+pybit.WheelDir.FW|block:
+"前進"
+pybit.WheelDir.BW|block:
+"後退"
+pybit.PybitDir.FW|block:
+"前進"
+pybit.PybitDir.BW|block:
+"後退"
+pybit.PybitTurn.Left|block:
+"左"
+pybit.PybitTurn.Right|block:
+"右"
+pybit.RGBLight.RGBL|block:
+"左のRGBライト"
+pybit.RGBLight.RGBR|block:
+"右のRGBライト"
+pybit.RGBLight.RGBA|block:
+"全部のRGBライト"
+pybit.TrackbitChannel.Three|block:
+"左"
+pybit.TrackbitChannel.Two|block:
+"中央"
+pybit.TrackbitChannel.One|block:
+"右"
+pybit.SonarUnit.Centimeters|block:
+"センチメートル"
+pybit.SonarUnit.Inches|block:
+"インチ"
+pybit.BatteryType.AA|block:
+"単3電池 3本"
+pybit.BatteryType.AAA4|block:
+"単4電池 4本"
+pybit.BatteryType.LithiumBattery|block:
+"リチウム電池 1本"
+pybit.Textview.Left|block:
+"左側"
+pybit.Textview.Right|block:
+"右側"
+pybit.AppButton.F1|block:
+"F 押した"
+pybit.AppButton.F0|block:
+"F 離した"
+pybit.AppButton.OK1|block:
+"OK 押した"
+pybit.AppButton.OK0|block:
+"OK 離した"
+pybit.AppButton.B1|block:
+"B 押した"
+pybit.AppButton.B0|block:
+"B 離した"
+pybit.AppButton.L1|block:
+"L 押した"
+pybit.AppButton.L0|block:
+"L 離した"
+pybit.AppButton.R1|block:
+"R 押した"
+pybit.AppButton.R0|block:
+"R 離した"
+pybit.AppButton.ONE1|block:
+"1 押した"
+pybit.AppButton.ONE0|block:
+"1 離した"
+pybit.AppButton.TWO1|block:
+"2 押した"
+pybit.AppButton.TWO0|block:
+"2 離した"
+pybit.AppButton.THREE1|block:
+"3 押した"
+pybit.AppButton.THREE0|block:
+"3 離した"
+pybit.setWheelDirectionSpeed|block:
+"%wheel を %direction に回す 速度 %speed\%"
+pybit.setWheelSpeed|block:
+"左ホイールの速度を %leftSpeed\% 右ホイールの速度を %rightSpeed\% にする"
+pybit.wheelStop|block:
+"%wheel を止める"
+pybit.wheelBrake|block:
+"%wheel を %mode にする"
+pybit.wheelsAdjustment|block:
+"ホイール速度の補正: 左 %offset1 右 %offset2"
+pybit.carDirectionSpeed|block:
+"車を %direction へ 速度 %speed\%"
+pybit.carTurn|block:
+"車を %direction に曲げる 回転率 %percent\% 速度 %speed\%"
+pybit.carTurnPlace|block:
+"その場で %direction に回る 速度 %speed\%"
+pybit.carStop|block:
+"車を止める"
+pybit.rgbLight|block:
+"%light ヘッドライトを $color 色にする"
+pybit.singleHeadlights|block:
+"%RGBLight の色を 赤 %r 緑 %g 青 %b にする"
+pybit.turnOffAllHeadlights|block:
+"全部のヘッドライトを消す"
+pybit.trackbitStateValue|block:
+"3つのラインセンサーの状態値"
+pybit.readGrayscaleSensorState|block:
+"ラインセンサーが %state を検知した"
+pybit.returnGrayscaleSensorValue|block:
+"ラインセンサーの値"
+pybit.trackbitChannelState|block:
+"%channel のラインセンサーが %state を検知した"
+pybit.sonar|block:
+"超音波で距離を読む %unit"
+pybit.irCallBack|block:
+"赤外線信号を受け取ったとき"
+pybit.irButton|block:
+"赤外線ボタン %irButton が押された"
+pybit.irValue|block:
+"赤外線ボタンの値"
+pybit.extendServoControl|block:
+"%index の %servoType サーボの角度を %angle ° にする"
+pybit.continuousServoControl|block:
+"%index の360°サーボの速度を %speed\% にする"
+pybit.batteryLevel|block:
+"%batType の電池残量"
+pybit.batteryVoltage|block:
+"電池の電圧"
+pybit.display|block:
+"%side の文字表示に %str を出す"
+pybit.appButton|block:
+"%myButton が %button と等しい"
+pybit.readVersions|block:
+"バージョン番号"
+{id:group}Wheels:
+"ホイール"
+{id:group}Car:
+"車"
+{id:group}RGB LED headlights:
+"RGB LEDヘッドライト"
+{id:group}Tracking sensor:
+"ラインセンサー"
+{id:group}Sonar sensor:
+"超音波センサー"
+{id:group}Infrared sensor:
+"赤外線センサー"
+{id:group}Expansion port:
+"拡張ポート"
+{id:group}Battery:
+"電池"
+{id:group}APP command:
+"アプリ指令"
+{id:group}Others:
+"その他"
+pybit|block:
+"Pybit"
